@@ -1,13 +1,20 @@
 package main
 
-import "github.com/gin-gonic/gin"
+import (
+	"gin-fleamarket/models"
+
+	"github.com/gin-gonic/gin"
+)
 
 func main() {
-  router := gin.Default()
-  router.GET("/sample", func(c *gin.Context) {
-    c.JSON(200, gin.H{
-      "message": "pong",
-    })
-  })
-  router.Run("localhost:8080") // デフォルトで0.0.0.0:8080で待機します
+ items := []models.Item{
+	{ID: 1, Name: "商品1", Price: 100, Description: "説明1", SoldOut: false},
+	{ID: 2, Name: "商品2", Price: 200, Description: "説明2", SoldOut: true},
+	{ID: 3, Name: "商品3", Price: 300, Description: "説明3", SoldOut: false},
+	}
+	router := gin.Default()
+	router.GET("/items", func(c *gin.Context) {
+		c.JSON(200, items)
+	})
+	router.Run("localhost:8080")
 }
